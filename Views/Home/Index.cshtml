@@ -1,0 +1,93 @@
+@model IEnumerable<BUOI7_KIEMTRAGIUAKI_VOTUQUANGHUY_2387700024.Models.Course>
+@using X.PagedList.Mvc.Core
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Microsoft.AspNetCore.Identity.IdentityUser> SignInManager
+
+@{
+    ViewData["Title"] = "Trang chủ";
+    var search = ViewBag.Search as string;
+    int currentPage = (int)(ViewBag.Page ?? 1);
+    int totalPages = (int)(ViewBag.TotalPages ?? 1);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-journal-bookmark-fill text-primary me-2"></i>Danh sách Học phần</h2>
+        <p class="text-muted mb-0">Hệ thống đăng ký học phần - Hutech University</p>
+    </div>
+</div>
+
+<!-- Search bar -->
+<form method="get" asp-controller="Home" asp-action="Index" class="mb-4">
+    <div class="input-group" style="max-width:480px">
+        <input type="text" name="search" value="@search" class="form-control" placeholder="Tìm kiếm học phần..." />
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+        @if (!string.IsNullOrEmpty(search))
+        {
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Xóa</a>
+        }
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info"><i class="bi bi-info-circle me-2"></i>Không tìm thấy học phần nào.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        @foreach (var course in Model)
+        {
+            <div class="col">
+                <div class="card course-card h-100 shadow-sm">
+                    <img src="@(string.IsNullOrEmpty(course.Image) ? "/images/courses/default.jpg" : course.Image)"
+                         class="card-img-top course-img"
+                         alt="@course.Name"
+                         onerror="this.src='/images/courses/default.jpg'" />
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">@(course.Category?.Name ?? "Chưa phân loại")</span>
+                        <h5 class="card-title fw-semibold">@course.Name</h5>
+                        <p class="card-text mb-1"><i class="bi bi-person-badge text-primary me-1"></i>@course.Lecturer</p>
+                        <p class="card-text"><i class="bi bi-award text-warning me-1"></i>@course.Credits tín chỉ</p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        @if (User.IsInRole("Student"))
+                        {
+                            <form asp-controller="Enroll" asp-action="Enroll" asp-route-courseId="@course.Id" method="post">
+                                <button type="submit" class="btn btn-success btn-sm w-100">
+                                    <i class="bi bi-plus-circle me-1"></i>Đăng ký học phần
+                                </button>
+                            </form>
+                        }
+                        else if (!User.Identity!.IsAuthenticated)
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-sm w-100">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập để đăng ký
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted small"><i class="bi bi-info-circle me-1"></i>Chỉ sinh viên mới đăng ký được</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination -->
+
+@if (totalPages > 1)
+{
+    <nav class="mt-3">
+        <ul class="pagination pagination-sm">
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-search="@ViewBag.Search">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+}

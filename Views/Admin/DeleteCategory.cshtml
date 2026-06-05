@@ -1,0 +1,42 @@
+@model BUOI7_KIEMTRAGIUAKI_VOTUQUANGHUY_2387700024.Models.Category
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>Xác nhận xóa
+            </div>
+            <div class="card-body p-4 text-center">
+                <h4 class="mb-3">Bạn có chắc chắn muốn xóa danh mục này?</h4>
+                <div class="p-3 bg-light rounded mb-4 text-start">
+                    <p class="mb-2"><strong>ID:</strong> @Model.Id</p>
+                    <p class="mb-2"><strong>Tên danh mục:</strong> @Model.Name</p>
+                    <p class="mb-0"><strong>Số học phần:</strong> @Model.Courses.Count</p>
+                </div>
+                
+                @if (Model.Courses.Any())
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-x-circle me-2"></i>Không thể xóa danh mục này vì đang có <strong>@Model.Courses.Count</strong> học phần thuộc danh mục này!
+                    </div>
+                    <a asp-action="Categories" class="btn btn-secondary">Quay lại</a>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        Hành động này không thể hoàn tác!
+                    </div>
+                    <form asp-action="DeleteCategoryConfirmed" asp-route-id="@Model.Id" method="post">
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-2"></i>Xóa vĩnh viễn</button>
+                            <a asp-action="Categories" class="btn btn-outline-secondary">Hủy</a>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

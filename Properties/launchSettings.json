@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "BUOI7_KIEMTRAGIUAKI_VOTUQUANGHUY_2387700024": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:59048;http://localhost:59049"
+    }
+  }
+}

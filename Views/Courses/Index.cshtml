@@ -1,0 +1,70 @@
+@model X.PagedList.IPagedList<BUOI7_KIEMTRAGIUAKI_VOTUQUANGHUY_2387700024.Models.Course>
+@using X.PagedList.Mvc.Core
+
+@{
+    ViewData["Title"] = "Học phần";
+    var search = ViewBag.Search as string;
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold"><i class="bi bi-journal-bookmark text-primary me-2"></i>Tất cả học phần</h2>
+</div>
+
+<form method="get" asp-controller="Courses" asp-action="Index" class="mb-4">
+    <div class="input-group" style="max-width:480px">
+        <input type="text" name="search" value="@search" class="form-control" placeholder="Tìm theo tên học phần..." />
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+        @if (!string.IsNullOrEmpty(search))
+        {
+            <a asp-controller="Courses" asp-action="Index" class="btn btn-outline-secondary">Xóa</a>
+        }
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>STT</th>
+                <th>Tên học phần</th>
+                <th>Số tín chỉ</th>
+                <th>Giảng viên</th>
+                <th>Danh mục</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-muted">Không tìm thấy học phần nào.</td></tr>
+            }
+            @foreach (var (course, i) in Model.Select((c, i) => (c, i)))
+            {
+                <tr>
+                    <td>@(Model.FirstItemOnPage + i)</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="@(course.Image ?? "/images/courses/default.jpg")"
+                                 style="width:56px;height:40px;object-fit:cover;border-radius:6px"
+                                 onerror="this.src='/images/courses/default.jpg'" />
+                            <strong>@course.Name</strong>
+                        </div>
+                    </td>
+                    <td><span class="badge bg-warning text-dark">@course.Credits TC</span></td>
+                    <td>@course.Lecturer</td>
+                    <td><span class="badge bg-secondary">@(course.Category?.Name ?? "-")</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <small class="text-muted">@Model.TotalItemCount học phần</small>
+    @Html.PagedListPager(Model, page => Url.Action("Index", "Courses", new { page, search })!,
+        new X.PagedList.Mvc.Core.PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" },
+            UlElementClasses = new[] { "pagination pagination-sm mb-0" }
+        })
+</div>

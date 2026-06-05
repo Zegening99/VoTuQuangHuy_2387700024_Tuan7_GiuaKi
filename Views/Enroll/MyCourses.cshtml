@@ -1,0 +1,49 @@
+@model IEnumerable<BUOI7_KIEMTRAGIUAKI_VOTUQUANGHUY_2387700024.Models.Enrollment>
+@{
+    ViewData["Title"] = "Học phần của tôi";
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold"><i class="bi bi-card-checklist text-primary me-2"></i>Học phần của tôi</h2>
+    <p class="text-muted">Danh sách học phần bạn đã đăng ký</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>Bạn chưa đăng ký học phần nào.
+        <a asp-controller="Home" asp-action="Index" class="alert-link ms-1">Xem danh sách học phần</a>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        @foreach (var e in Model)
+        {
+            <div class="col">
+                <div class="card course-card h-100 shadow-sm border-0">
+                    <img src="@(e.Course?.Image ?? "/images/courses/default.jpg")"
+                         class="card-img-top course-img"
+                         onerror="this.src='/images/courses/default.jpg'" />
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">@(e.Course?.Category?.Name ?? "-")</span>
+                        <h5 class="card-title fw-semibold">@e.Course?.Name</h5>
+                        <p class="mb-1"><i class="bi bi-person-badge text-primary me-1"></i>@e.Course?.Lecturer</p>
+                        <p class="mb-1"><i class="bi bi-award text-warning me-1"></i>@e.Course?.Credits tín chỉ</p>
+                        <p class="text-muted small mb-0">
+                            <i class="bi bi-calendar-check me-1"></i>Đăng ký: @e.EnrollDate.ToString("dd/MM/yyyy HH:mm")
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <form asp-action="Cancel" asp-route-courseId="@e.CourseId" method="post">
+                            <button type="submit" class="btn btn-outline-danger btn-sm w-100"
+                                    onclick="return confirm('Bạn có chắc muốn hủy đăng ký học phần này?')">
+                                <i class="bi bi-x-circle me-1"></i>Hủy đăng ký
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

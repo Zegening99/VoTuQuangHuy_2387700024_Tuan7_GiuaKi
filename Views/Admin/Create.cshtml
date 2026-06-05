@@ -1,0 +1,56 @@
+@model BUOI7_KIEMTRAGIUAKI_VOTUQUANGHUY_2387700024.Models.Course
+@{
+    ViewData["Title"] = "Thêm học phần";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-plus-circle me-2"></i>Thêm học phần mới
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Credits" class="form-label fw-semibold"></label>
+                        <input asp-for="Credits" type="number" class="form-control" min="1" max="10" />
+                        <span asp-validation-for="Credits" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Lecturer" class="form-label fw-semibold"></label>
+                        <input asp-for="Lecturer" class="form-control" />
+                        <span asp-validation-for="Lecturer" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="CategoryId" class="form-label fw-semibold"></label>
+                        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                            <option value="">-- Chọn danh mục --</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Image" class="form-label fw-semibold">URL Hình ảnh</label>
+                        <input asp-for="Image" class="form-control" placeholder="Ví dụ: https://example.com/image.jpg" />
+                        <span asp-validation-for="Image" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Hoặc tải ảnh lên từ máy tính</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                        <small class="text-muted">Nếu tải ảnh lên, URL trên sẽ bị bỏ qua. Để trống cả hai sẽ dùng ảnh mặc định.</small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success"><i class="bi bi-check-circle me-2"></i>Lưu</button>
+                        <a asp-action="Courses" class="btn btn-outline-secondary">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

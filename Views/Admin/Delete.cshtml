@@ -1,0 +1,30 @@
+@model BUOI7_KIEMTRAGIUAKI_VOTUQUANGHUY_2387700024.Models.Course
+@{
+    ViewData["Title"] = "Xóa học phần";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 border-top border-danger border-3">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-trash me-2"></i>Xác nhận xóa học phần
+            </div>
+            <div class="card-body p-4 text-center">
+                <img src="@(Model.Image ?? "/images/courses/default.jpg")"
+                     class="rounded mb-3"
+                     style="width:120px;height:85px;object-fit:cover"
+                     onerror="this.src='/images/courses/default.jpg'" />
+                <h5 class="fw-bold">@Model.Name</h5>
+                <p class="text-muted">@Model.Lecturer &mdash; @Model.Credits tín chỉ</p>
+                <p class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Bạn có chắc chắn muốn xóa học phần này không? Hành động này không thể hoàn tác.</p>
+
+                <form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-danger me-2">
+                        <i class="bi bi-trash me-1"></i>Xóa
+                    </button>
+                </form>
+                <a asp-action="Courses" class="btn btn-outline-secondary">Hủy</a>
+            </div>
+        </div>
+    </div>
+</div>
